@@ -1,0 +1,22 @@
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 Конфеты - Idle Кликер. Все права защищены.</p>
+      <p class="online-counter">
+        👥 Онлайн: <span id="onlineCount">0</span>
+      </p>
+    </div>
+  </footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    // Подключение Socket.io для онлайн-счётчика
+    const socket = io();
+    socket.on('online', (count) => {
+      const el = document.getElementById('onlineCount');
+      if (el) el.textContent = count;
+    });
+  </script>
+</body>
+</html>

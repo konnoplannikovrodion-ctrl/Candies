@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Конфеты' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <span class="logo-icon">🍬</span>
+          <span class="logo-text">Конфеты</span>
+        </a>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="/">Главная</a></li>
+            <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+              <li><a href="/game">Игра</a></li>
+              <li><a href="/market">Торговая площадка</a></li>
+              <li><a href="/profile">Профиль (Баланс: <%= currentUser.balance.toFixed(2) %> ₽)</a></li>
+              <% if (currentUser.isAdmin) { %>
+                <li><a href="/admin" class="admin-link">Админка</a></li>
+              <% } %>
+              <li><a href="/auth/logout">Выйти</a></li>
+            <% } else { %>
+              <li><a href="/auth/login">Войти</a></li>
+              <li><a href="/auth/register">Регистрация</a></li>
+            <% } %>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="container">
